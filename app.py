@@ -8,15 +8,17 @@ class MainWindow(QMainWindow):
 
 		self.setWindowTitle("My Basic App")
 
-		button = QPushButton("Press Me!")
-		button.setCheckable(True)
-		button.clicked.connect(self.the_button_was_clicked)
+		self.button = QPushButton("Press Me!")
+		self.button.clicked.connect(self.the_button_was_clicked)
 
 		# set the central widget of the window
-		self.setCentralWidget(button)
+		self.setCentralWidget(self.button)
 
 	def the_button_was_clicked(self):
-		print("Clicked")
+		self.button.setText("You pressed the button!")
+		self.button.setEnabled(False)
+
+		self.setWindowTitle("Great! We stopped all here.")
 
 app = QApplication(sys.argv)
 
