@@ -1,5 +1,12 @@
 import sys
-from PySide6.QtWidgets import QApplication, QMainWindow, QPushButton
+from PySide6.QtWidgets import (
+	QApplication,
+	QLabel,
+	QLineEdit,
+	QMainWindow,
+	QVBoxLayout,
+	QWidget,
+)
 
 class MainWindow(QMainWindow):
 
@@ -8,17 +15,19 @@ class MainWindow(QMainWindow):
 
 		self.setWindowTitle("My Basic App")
 
-		self.button = QPushButton("Press Me!")
-		self.button.clicked.connect(self.the_button_was_clicked)
+		self.label = QLabel()
 
-		# set the central widget of the window
-		self.setCentralWidget(self.button)
+		self.input = QLineEdit()
+		self.input.textChanged.connect(self.label.setText)
 
-	def the_button_was_clicked(self):
-		self.button.setText("You pressed the button!")
-		self.button.setEnabled(False)
+		layout = QVBoxLayout()
+		layout.addWidget(self.input)
+		layout.addWidget(self.label)
 
-		self.setWindowTitle("Great! We stopped all here.")
+		container = QWidget()
+		container.setLayout(layout)
+
+		self.setCentralWidget(container)
 
 app = QApplication(sys.argv)
 
